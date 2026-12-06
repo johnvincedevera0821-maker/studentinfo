@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudInfo - Student Portal</title>
+<style>
+  /* ===== CHANGE THE COLORS HERE ===== */
+  :root {
+    --primary: #0f766e;      /* main color (buttons, header) */
+    --primary-dark: #0b5650; /* hover / darker shade */
+    --primary-soft: #ccfbf1; /* light tint for backgrounds */
+    --bg: #f0fdfa;           /* page background */
+    --text: #12302d;
+    --muted: #5b7370;
+    --border: #cfe3e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+  }
+  .proto-bar { text-align: center; margin-bottom: 16px; }
+  .proto-bar small { color: var(--muted); display: block; margin-bottom: 8px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .tabs button {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 14px;
+  }
+  .tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .phone {
+    width: 100%; max-width: 400px; background: #fff; border-radius: 24px;
+    border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(15,118,110,.12);
+    overflow: hidden;
+  }
+  .screen { display: none; padding: 32px 26px; }
+  .screen.active { display: block; }
+  .brand { font-size: 30px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+  .tag { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  h2 { font-size: 24px; margin-bottom: 4px; color: var(--primary); }
+  h3 { font-size: 20px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+  label span { font-weight: 400; color: var(--muted); }
+  input {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+    border-radius: 10px; font-size: 15px; background: #fff;
+  }
+  input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .row a { font-size: 13px; color: var(--primary); text-decoration: none; }
+  .btn {
+    width: 100%; margin-top: 22px; padding: 13px; border: none; border-radius: 10px;
+    background: var(--primary); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn.ghost { background: #fff; color: var(--primary); border: 1px solid var(--primary); margin-top: 10px; }
+  .btn.ghost:hover { background: var(--primary-soft); }
+  .switch { text-align: center; margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .switch a { color: var(--primary); font-weight: 600; cursor: pointer; }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 50%; background: var(--primary-soft);
+    color: var(--primary); font-size: 30px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;
+  }
+  .center { text-align: center; margin-bottom: 18px; }
+  .badge {
+    display: inline-block; margin-top: 6px; padding: 3px 12px; font-size: 12px;
+    background: var(--primary-soft); color: var(--primary-dark); border-radius: 999px;
+  }
+  .info { border-top: 1px solid var(--border); padding: 12px 0; }
+  .info small { color: var(--muted); display: block; font-size: 12px; }
+  .info p { font-size: 15px; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <small>StudInfo Prototype</small>
+  <div class="tabs">
+    <button class="active" data-go="login">Login</button>
+    <button data-go="signup">Sign Up</button>
+    <button data-go="profile">Profile</button>
+    <button data-go="edit">Edit</button>
+  </div>
+</div>
+
+<div class="phone">
+
+  <!-- LOGIN -->
+  <section class="screen active" id="login">
+    <div class="brand">StudInfo</div>
+    <p class="tag">Welcome back. Let's get you signed in.</p>
+    <label>Email Address</label>
+    <input type="email" placeholder="you@school.edu">
+    <label><span class="row"><b style="color:var(--text)">Password</b><a href="#">Forgot?</a></span></label>
+    <input type="password" placeholder="••••••••">
+    <button class="btn" data-go="profile">Log In</button>
+    <p class="switch">Don't have an account? <a data-go="signup">Sign Up</a></p>
+  </section>
+
+  <!-- SIGN UP -->
+  <section class="screen" id="signup">
+    <div class="brand" style="font-size:18px">STUDINFO</div>
+    <p class="tag">Student Portal</p>
+    <h2>Create Account</h2>
+    <p class="tag">Set up your academic profile in just a few moments.</p>
+    <label>First Name</label>
+    <input type="text" value="John Vince">
+    <label>Middle Name <span>Optional</span></label>
+    <input type="text" value="C.">
+    <label>Last Name</label>
+    <input type="text" value="De Vera">
+    <label>Email Address</label>
+    <input type="email" placeholder="you@school.edu">
+    <label>Mobile Number</label>
+    <input type="tel" placeholder="+63 9XX XXX XXXX">
+    <label>Password</label>
+    <input type="password" placeholder="••••••••">
+    <button class="btn" data-go="profile">Register</button>
+    <p class="switch"><a data-go="login">Back to Login</a></p>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="screen" id="profile">
+    <h2 style="margin-bottom:18px">My Profile</h2>
+    <div class="center">
+      <div class="avatar">JD</div>
+      <h3>John Vince C. De Vera</h3>
+      <span class="badge">Enrolled Student</span>
+    </div>
+    <div class="info"><small>Full Name</small><p>John Vince C. De Vera</p></div>
+    <div class="info"><small>Email Address</small><p>johnvince@example.com</p></div>
+    <div class="info"><small>Mobile Number</small><p>+63 900 000 0000</p></div>
+    <button class="btn" data-go="edit">Edit Details</button>
+    <button class="btn ghost" data-go="login">Log Out</button>
+  </section>
+
+  <!-- EDIT -->
+  <section class="screen" id="edit">
+    <h2 style="margin-bottom:18px">Edit Details</h2>
+    <div class="center">
+      <div class="avatar">JD</div>
+      <h3>John Vince C. De Vera</h3>
+      <p class="tag" style="margin:4px 0 0">ID: STU-2026-8492</p>
+      <span class="badge">Active Enrollment</span>
+    </div>
+    <label>First Name</label>
+    <input type="text" value="John Vince">
+    <label>Middle Name <span>Optional</span></label>
+    <input type="text" value="C.">
+    <label>Last Name</label>
+    <input type="text" value="De Vera">
+    <label>Email Address</label>
+    <input type="email" value="johnvince@example.com">
+    <label>Mobile Number</label>
+    <input type="tel" value="+63 900 000 0000">
+    <button class="btn" data-go="profile">Save Changes</button>
+    <button class="btn ghost" data-go="profile">Cancel</button>
+  </section>
+
+</div>
+
+<script>
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.go === id));
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-go]');
+    if (t) go(t.dataset.go);
+  });
+</script>
+</body>
+</html>
